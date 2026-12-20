@@ -1315,6 +1315,58 @@
     return section;
   }
 
+  function renderImpactPathway(caseStudy) {
+    const section = document.createElement('section');
+    section.className = 'impact-pathway-card';
+    const heading = document.createElement('h4');
+    heading.textContent = 'Flood Origin & Downstream Pathway';
+
+    const caveat = document.createElement('p');
+    caveat.className = 'impact-pathway-caveat';
+    caveat.textContent = 'Illustrative river pathway — not a measured flood boundary. Locations along this route did not necessarily experience the same level of flooding.';
+
+    const pathway = document.createElement('ol');
+    pathway.className = 'impact-pathway-list';
+    [
+      'Upper Lhende River watershed (origin)',
+      'Rasuwagadhi',
+      'Bhote Koshi River',
+      'Trishuli River',
+      'Narayani River / Devghat'
+    ].forEach((label, index, locations) => {
+      const step = document.createElement('li');
+      step.className = 'impact-pathway-step';
+      const location = document.createElement('span');
+      location.className = 'impact-pathway-location';
+      location.textContent = label;
+      step.append(location);
+      if (index < locations.length - 1) {
+        const arrow = document.createElement('span');
+        arrow.className = 'impact-pathway-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↓';
+        step.append(arrow);
+      }
+      pathway.append(step);
+    });
+
+    const sources = document.createElement('p');
+    sources.className = 'impact-pathway-sources';
+    const ndrrma = caseStudy.references.find((reference) => reference.title.startsWith('NDRRMA'));
+    if (ndrrma) {
+      const link = document.createElement('a');
+      link.href = safeImpactUrl(ndrrma.url);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = ndrrma.title;
+      sources.append(link, document.createTextNode(' · '));
+    }
+    sources.append(document.createTextNode('WMO/APFM flood travel-path material (publication details unverified)'));
+
+    section.append(heading, caveat, pathway, sources);
+    return section;
+  }
+
   function renderImpactOverview(caseStudy) {
     const overview = $('#impact-case-overview');
     overview.replaceChildren();
@@ -1415,11 +1467,8 @@
     overview.append(heading);
     if (caseStudy && caseStudy.coverMedia) {
       overview.append(renderImpactMedia(caseStudy.coverMedia));
-    } else {
-      const coverPlaceholder = document.createElement('p');
-      coverPlaceholder.className = 'impact-cover-placeholder';
-      coverPlaceholder.textContent = strings[language].impactPlaceholder;
-      overview.append(coverPlaceholder);
+    } else if (caseStudy) {
+      overview.append(renderImpactPathway(caseStudy));
     }
   }
 

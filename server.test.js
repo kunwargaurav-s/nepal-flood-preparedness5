@@ -162,6 +162,11 @@ test('Bhotekoshi case includes sourced Stage 1 timeline and Stage 2 damage repor
   assert.equal(caseStudy.references.length, 4);
   assert.equal(caseStudy.references.find((reference) => reference.title.startsWith('The Kathmandu Post')).publishedAt, '2026-08-27');
   assert.ok(caseStudy.references.filter((reference) => !reference.publishedAt).length > 0);
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.match(app, /Flood Origin & Downstream Pathway/);
+  assert.match(app, /Illustrative river pathway — not a measured flood boundary/);
+  assert.match(app, /WMO\/APFM flood travel-path material \(publication details unverified\)/);
+  assert.doesNotMatch(app, /className = 'impact-cover-placeholder'/);
   assert.equal(caseStudy.damage.houses.length, 1);
   assert.equal(caseStudy.damage.roads.length, 2);
   assert.equal(caseStudy.damage.bridges.length, 2);
