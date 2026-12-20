@@ -219,7 +219,139 @@
           "verificationStatus": "verified"
         }
       ],
-      "locations": [],
+      "locations": [
+        {
+          "label": "Rasuwa Flood Impact area along Timure",
+          "latitude": 28.254,
+          "longitude": 85.375,
+          "source": "NDRRMA assessment",
+          "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null,
+          "incidentAt": "2026-08-26",
+          "location": "Approximate map pin for Timure; exact image coordinates were not provided.",
+          "verificationStatus": "unverified",
+          "media": [
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-timure-1.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Timure.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Timure — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            },
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-timure-2.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Timure.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Timure — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            }
+          ]
+        },
+        {
+          "label": "Rasuwa Flood Impact area along Syabrubesi",
+          "latitude": 28.166,
+          "longitude": 85.364,
+          "source": "NDRRMA assessment",
+          "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null,
+          "incidentAt": "2026-08-26",
+          "location": "Approximate map pin for Syabrubesi; exact image coordinates were not provided.",
+          "verificationStatus": "unverified",
+          "media": [
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-syabrubesi.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Syabrubesi.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Syabrubesi — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            }
+          ]
+        },
+        {
+          "label": "Rasuwa Flood Impact area along Mailung and Trishuli 3A Hydroelectricity",
+          "latitude": 28.092,
+          "longitude": 85.247,
+          "source": "NDRRMA assessment",
+          "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null,
+          "incidentAt": "2026-08-26",
+          "location": "Approximate map pin for Mailung / Trishuli 3A; exact image coordinates were not provided.",
+          "verificationStatus": "unverified",
+          "media": [
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-mailung-trishuli-3a.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Mailung and Trishuli 3A Hydroelectricity.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Mailung / Trishuli 3A — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            }
+          ]
+        },
+        {
+          "label": "Rasuwa Flood Impact area along Trishuli 3B Hub Substation",
+          "latitude": 28.055,
+          "longitude": 85.213,
+          "source": "NDRRMA assessment",
+          "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null,
+          "incidentAt": "2026-08-26",
+          "location": "Approximate map pin for Trishuli 3B Hub Substation; exact image coordinates were not provided.",
+          "verificationStatus": "unverified",
+          "media": [
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-trishuli-3b-hub.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Trishuli 3B Hub Substation.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Trishuli 3B Hub Substation — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            }
+          ]
+        },
+        {
+          "label": "Rasuwa Flood Impact area along Trishuli Hydropower Dam",
+          "latitude": 28.032,
+          "longitude": 85.190,
+          "source": "NDRRMA assessment",
+          "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null,
+          "incidentAt": "2026-08-26",
+          "location": "Approximate map pin for Trishuli Hydropower Dam; exact image coordinates were not provided.",
+          "verificationStatus": "unverified",
+          "media": [
+            {
+              "kind": "image",
+              "url": "/media/disaster-impact/impact-map-trishuli-hydropower-dam.jpg",
+              "caption": "NDRRMA assessment map: Rasuwa Flood Impact area along Trishuli Hydropower Dam.",
+              "source": "NDRRMA assessment",
+              "sourceUrl": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+              "publishedAt": null,
+              "incidentAt": "2026-08-26",
+              "location": "Trishuli Hydropower Dam — approximate map pin; exact image coordinates were not provided.",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ],
       "timeline": [
         {
           "title": "Seismic signal recorded near the source area",

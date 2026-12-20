@@ -188,7 +188,26 @@ test('Bhotekoshi case includes sourced Stage 1 timeline and Stage 2 damage repor
     media.location.includes('exact photo location not specified') &&
     fs.existsSync(path.join(__dirname, media.url))
   ));
-  assert.deepEqual(caseStudy.locations, []);
+  assert.equal(caseStudy.locations.length, 5);
+  assert.deepEqual(caseStudy.locations.map((location) => location.label), [
+    'Rasuwa Flood Impact area along Timure',
+    'Rasuwa Flood Impact area along Syabrubesi',
+    'Rasuwa Flood Impact area along Mailung and Trishuli 3A Hydroelectricity',
+    'Rasuwa Flood Impact area along Trishuli 3B Hub Substation',
+    'Rasuwa Flood Impact area along Trishuli Hydropower Dam'
+  ]);
+  assert.equal(caseStudy.locations[0].media.length, 2);
+  assert.ok(caseStudy.locations.every((location) =>
+    location.verificationStatus === 'unverified' &&
+    location.location.includes('Approximate map pin') &&
+    location.source === 'NDRRMA assessment' &&
+    location.media.every((media) =>
+      media.kind === 'image' &&
+      media.verificationStatus === 'verified' &&
+      media.publishedAt === null &&
+      fs.existsSync(path.join(__dirname, media.url))
+    )
+  ));
 });
 
 test('community report validation rejects spoofed statuses, unsafe locations and missing locations', () => {
@@ -232,6 +251,10 @@ test('community photo validation strips JPEG metadata and rejects SVG content', 
 test('community reports and validated photos persist across API requests', async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
+  const mapImage = await fetch(`${origin}/media/disaster-impact/impact-map-timure-1.jpg`);
+  assert.equal(mapImage.status, 200);
+  assert.equal(mapImage.headers.get('content-type'), 'image/jpeg');
+  assert.match(mapImage.headers.get('x-content-type-options'), /nosniff/);
   const png = tinyPngWithText().toString('base64');
   const response = await fetch(`${origin}/api/community-reports`, {
     method: 'POST',

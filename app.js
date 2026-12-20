@@ -1135,7 +1135,7 @@
   function isValidImpactRecord(record) {
     return Boolean(record && typeof record === 'object' &&
       typeof record.source === 'string' && record.source.trim() &&
-      isValidImpactDate(record.publishedAt) &&
+      (record.publishedAt === null || isValidImpactDate(record.publishedAt)) &&
       isValidImpactDate(record.incidentAt) &&
       typeof record.location === 'string' && record.location.trim() &&
       Object.prototype.hasOwnProperty.call(impactVerificationKeys, record.verificationStatus));
@@ -1167,7 +1167,10 @@
         isValidImpactRecord(location) &&
         typeof location.label === 'string' && location.label.trim() &&
         Number.isFinite(location.latitude) && location.latitude >= -90 && location.latitude <= 90 &&
-        Number.isFinite(location.longitude) && location.longitude >= -180 && location.longitude <= 180
+        Number.isFinite(location.longitude) && location.longitude >= -180 && location.longitude <= 180 &&
+        (location.media === undefined || (
+          Array.isArray(location.media) && location.media.every(isValidImpactMedia)
+        ))
       ) &&
       Array.isArray(caseStudy.timeline) && caseStudy.timeline.every((update) =>
         isValidImpactRecord(update) &&
@@ -1251,7 +1254,10 @@
     metadata.append(sourceItem);
 
     metadata.append(
-      impactMetaValue('impactPublicationDate', formatImpactDate(record.publishedAt)),
+      impactMetaValue(
+        'impactPublicationDate',
+        record.publishedAt ? formatImpactDate(record.publishedAt) : strings[language].impactPublicationDateUnknown
+      ),
       impactMetaValue('impactIncidentDate', formatImpactDate(record.incidentAt))
     );
     const statusKey = impactVerificationKeys[record.verificationStatus];
@@ -1585,7 +1591,10 @@
       const popup = document.createElement('div');
       const title = document.createElement('strong');
       title.textContent = location.label;
-      popup.append(title, renderImpactMetadata(location));
+      const locationNote = document.createElement('p');
+      locationNote.textContent = location.location;
+      popup.append(title, locationNote);
+      (location.media || []).forEach((media) => popup.append(renderImpactMedia(media)));
       marker.bindPopup(popup);
       return marker;
     });
