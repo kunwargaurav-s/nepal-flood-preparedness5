@@ -442,11 +442,9 @@
     impactGalleryEyebrow: 'VISUAL RECORD',
     impactGalleryTitle: 'Photo & video gallery',
     impactNoMedia: 'No sourced photos or videos have been added. No placeholder media is shown.',
-    impactMapEyebrow: 'AFFECTED LOCATIONS',
-    impactMapTitle: 'Impact map',
-    impactMapWaiting: 'Map locations will appear only when supplied by a source.',
-    impactMapUnavailable: 'The map library is unavailable.',
-    impactMapNoLocations: 'No sourced coordinates are available for this case.',
+    impactMapEyebrow: 'NDRRMA ASSESSMENT',
+    impactMapTitle: 'Impact map images',
+    impactMapNoImages: 'No sourced impact-map images have been added.',
     impactTimelineEyebrow: 'EVENT HISTORY',
     impactTimelineTitle: 'Timeline of important updates',
     impactNoTimeline: 'No sourced timeline updates have been added.',
@@ -493,11 +491,9 @@
     impactGalleryEyebrow: 'दृश्य अभिलेख',
     impactGalleryTitle: 'तस्बिर तथा भिडियो सङ्ग्रह',
     impactNoMedia: 'स्रोतसहितका तस्बिर वा भिडियो थपिएका छैनन्। नमुना मिडिया देखाइएको छैन।',
-    impactMapEyebrow: 'प्रभावित स्थानहरू',
-    impactMapTitle: 'प्रभाव नक्सा',
-    impactMapWaiting: 'स्रोतले स्थान उपलब्ध गराएपछि मात्र नक्सामा देखाइनेछ।',
-    impactMapUnavailable: 'नक्सा लाइब्रेरी उपलब्ध छैन।',
-    impactMapNoLocations: 'यस अध्ययनका लागि स्रोतसहितका निर्देशाङ्क उपलब्ध छैनन्।',
+    impactMapEyebrow: 'NDRRMA मूल्याङ्कन',
+    impactMapTitle: 'प्रभाव नक्साका तस्बिरहरू',
+    impactMapNoImages: 'स्रोतसहितका प्रभाव नक्साका तस्बिरहरू थपिएका छैनन्।',
     impactTimelineEyebrow: 'घटनाको इतिहास',
     impactTimelineTitle: 'महत्त्वपूर्ण अद्यावधिकको समयरेखा',
     impactNoTimeline: 'स्रोतसहितका समयरेखा अद्यावधिक थपिएका छैनन्।',
@@ -754,8 +750,6 @@
   let disasterImpactCases = [];
   let disasterImpactCasesFailed = false;
   let selectedImpactCaseId = '';
-  let impactMap = null;
-  let impactLocationLayer = null;
   let communityFormStateKey = 'reportFormReady';
   let reportPinPicking = false;
   let closingCommunityDialogForPin = false;
@@ -1164,13 +1158,8 @@
       ) &&
       Array.isArray(caseStudy.gallery) && caseStudy.gallery.every(isValidImpactMedia) &&
       Array.isArray(caseStudy.locations) && caseStudy.locations.every((location) =>
-        isValidImpactRecord(location) &&
-        typeof location.label === 'string' && location.label.trim() &&
-        Number.isFinite(location.latitude) && location.latitude >= -90 && location.latitude <= 90 &&
-        Number.isFinite(location.longitude) && location.longitude >= -180 && location.longitude <= 180 &&
-        (location.media === undefined || (
-          Array.isArray(location.media) && location.media.every(isValidImpactMedia)
-        ))
+        location && typeof location.label === 'string' && location.label.trim() &&
+        Array.isArray(location.media) && location.media.every(isValidImpactMedia)
       ) &&
       Array.isArray(caseStudy.timeline) && caseStudy.timeline.every((update) =>
         isValidImpactRecord(update) &&
@@ -1554,56 +1543,18 @@
     mediaItems.forEach((media) => gallery.append(renderImpactMedia(media)));
   }
 
-  function renderImpactMap(caseStudy) {
-    const locations = caseStudy ? caseStudy.locations : [];
-    const mapElement = $('#impact-locations-map');
-    const mapState = $('#impact-map-state');
-    if (!locations.length) {
-      mapElement.hidden = true;
-      mapState.hidden = false;
-      mapState.textContent = strings[language].impactMapNoLocations;
-      if (impactMap) window.setTimeout(() => impactMap.invalidateSize(), 0);
+  function renderImpactLocationGallery(caseStudy) {
+    const gallery = $('#impact-location-gallery');
+    gallery.replaceChildren();
+    const mediaItems = caseStudy ? caseStudy.locations.flatMap((location) => location.media) : [];
+    if (!mediaItems.length) {
+      const empty = document.createElement('p');
+      empty.className = 'impact-empty-note';
+      empty.textContent = strings[language].impactMapNoImages;
+      gallery.append(empty);
       return;
     }
-    if (!window.L) {
-      mapElement.hidden = true;
-      mapState.hidden = false;
-      mapState.textContent = strings[language].impactMapUnavailable;
-      return;
-    }
-    mapElement.hidden = false;
-    mapState.hidden = true;
-    if (!impactMap) {
-      const first = locations[0];
-      impactMap = window.L.map(mapElement, { scrollWheelZoom: false }).setView(
-        [first.latitude, first.longitude],
-        locations.length === 1 ? 8 : 6
-      );
-      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-      }).addTo(impactMap);
-      impactLocationLayer = window.L.layerGroup().addTo(impactMap);
-    }
-    impactLocationLayer.clearLayers();
-    const markers = locations.map((location) => {
-      const marker = window.L.marker([location.latitude, location.longitude]).addTo(impactLocationLayer);
-      const popup = document.createElement('div');
-      const title = document.createElement('strong');
-      title.textContent = location.label;
-      const locationNote = document.createElement('p');
-      locationNote.textContent = location.location;
-      popup.append(title, locationNote);
-      (location.media || []).forEach((media) => popup.append(renderImpactMedia(media)));
-      marker.bindPopup(popup);
-      return marker;
-    });
-    if (markers.length > 1) {
-      impactMap.fitBounds(window.L.featureGroup(markers).getBounds(), { padding: [20, 20], maxZoom: 10 });
-    } else {
-      impactMap.setView([locations[0].latitude, locations[0].longitude], 8);
-    }
-    window.setTimeout(() => impactMap.invalidateSize(), 0);
+    mediaItems.forEach((media) => gallery.append(renderImpactMedia(media)));
   }
 
   function renderImpactTimeline(caseStudy) {
@@ -1662,7 +1613,7 @@
     renderImpactOverview(activeCase);
     renderImpactDamage(activeCase);
     renderImpactGallery(activeCase);
-    renderImpactMap(activeCase);
+    renderImpactLocationGallery(activeCase);
     renderImpactTimeline(activeCase);
   }
 
@@ -3205,7 +3156,6 @@
   $('#open-impact-dialog').addEventListener('click', () => {
     $('#impact-dialog').showModal();
     renderDisasterImpactTracker();
-    window.setTimeout(() => impactMap && impactMap.invalidateSize(), 0);
   });
   $('#impact-case-select').addEventListener('change', (event) => {
     selectedImpactCaseId = event.currentTarget.value;

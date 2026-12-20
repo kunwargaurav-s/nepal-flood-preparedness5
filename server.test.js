@@ -133,9 +133,10 @@ test('community reporting and disaster impact tracking open in separate dialogs'
   assert.ok(communityDialogEnd < impactDialog && impactDialogEnd < mainStart);
   assert.doesNotMatch(html.slice(communityDialog, communityDialogEnd), /impact-tracker-section/);
   assert.match(html.slice(impactDialog, impactDialogEnd), /id="close-impact-dialog"/);
-  for (const id of ['impact-case-select', 'impact-damage-grid', 'impact-media-gallery', 'impact-locations-map', 'impact-timeline']) {
+  for (const id of ['impact-case-select', 'impact-damage-grid', 'impact-media-gallery', 'impact-location-gallery', 'impact-timeline']) {
     assert.match(html.slice(impactDialog, impactDialogEnd), new RegExp(`id="${id}"`));
   }
+  assert.doesNotMatch(html.slice(impactDialog, impactDialogEnd), /impact-locations-map|OpenStreetMap contributors/);
   const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
   assert.match(app, /impactNoCases:/);
   assert.match(app, /impactNoMedia:/);
@@ -198,16 +199,19 @@ test('Bhotekoshi case includes sourced Stage 1 timeline and Stage 2 damage repor
   ]);
   assert.equal(caseStudy.locations[0].media.length, 2);
   assert.ok(caseStudy.locations.every((location) =>
-    location.verificationStatus === 'unverified' &&
-    location.location.includes('Approximate map pin') &&
-    location.source === 'NDRRMA assessment' &&
+    !Object.hasOwn(location, 'latitude') &&
+    !Object.hasOwn(location, 'longitude') &&
     location.media.every((media) =>
       media.kind === 'image' &&
       media.verificationStatus === 'verified' &&
-      media.publishedAt === null &&
+      media.source === 'NDRRMA, Government of Nepal — Rasuwa–Bhotekoshi Flood 2026 RDNA, September 2026.' &&
+      media.sourceUrl === 'https://ndrrma.gov.np/mediafiles/publications/RDNA_2026_for_web_compressed.pdf' &&
+      media.publishedAt === '2026-09-10' &&
+      !media.location.includes('approximate map pin') &&
       fs.existsSync(path.join(__dirname, media.url))
     )
   ));
+  assert.equal(caseStudy.locations.flatMap((location) => location.media).length, 6);
 });
 
 test('community report validation rejects spoofed statuses, unsafe locations and missing locations', () => {
