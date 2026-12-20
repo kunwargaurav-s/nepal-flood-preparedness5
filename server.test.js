@@ -255,10 +255,34 @@ test('community photo validation strips JPEG metadata and rejects SVG content', 
 test('community reports and validated photos persist across API requests', async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const mapImage = await fetch(`${origin}/media/disaster-impact/impact-map-timure-1.jpg`);
-  assert.equal(mapImage.status, 200);
-  assert.equal(mapImage.headers.get('content-type'), 'image/jpeg');
-  assert.match(mapImage.headers.get('x-content-type-options'), /nosniff/);
+  for (const publicPath of ['/', '/styles.css', '/app.js', '/data/nepal-districts.geojson']) {
+    const response = await fetch(`${origin}${publicPath}`);
+    assert.equal(response.status, 200, `${publicPath} should remain publicly available`);
+  }
+  for (const privatePath of [
+    '/server.js',
+    '/.git/HEAD',
+    '/.git/config',
+    '/.env',
+    '/data/../server.js',
+    '/data/%2e%2e/server.js',
+    '/media/disaster-impact/../server.js'
+  ]) {
+    const response = await fetch(`${origin}${privatePath}`);
+    assert.equal(response.status, 404, `${privatePath} must not be publicly served`);
+  }
+  const impactCase = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/disaster-impact-cases.json'), 'utf8')).cases[0];
+  const imagePaths = [
+    ...impactCase.gallery.map((media) => media.url),
+    ...impactCase.locations.flatMap((location) => location.media.map((media) => media.url))
+  ];
+  assert.equal(imagePaths.length, 11);
+  for (const imagePath of imagePaths) {
+    const image = await fetch(`${origin}${imagePath}`);
+    assert.equal(image.status, 200, `${imagePath} should be publicly available`);
+    assert.equal(image.headers.get('content-type'), 'image/jpeg');
+    assert.match(image.headers.get('x-content-type-options'), /nosniff/);
+  }
   const png = tinyPngWithText().toString('base64');
   const response = await fetch(`${origin}/api/community-reports`, {
     method: 'POST',

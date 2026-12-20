@@ -44,7 +44,7 @@ Use Node.js 18 or newer; no npm dependencies are required:
 node server.js
 ```
 
-In Codespaces, forward port `8000` and open the forwarded site. The same-origin backend requests DHM and BIPAD data, avoiding browser CORS restrictions. If an official source is unreachable or returns an unrecognized response, that source shows no current status instead of guessed data. Opening `index.html` through a static server will not provide the monitoring API routes.
+In Codespaces, forward port `8000` and open the forwarded site. The same-origin backend requests DHM and BIPAD data, avoiding browser CORS restrictions. If an official source is unreachable or returns an unrecognized response, that source shows no current status instead of guessed data. Opening `index.html` through a static server will not provide the monitoring API routes. The Node server only serves explicitly listed public files; add new public assets to `PUBLIC_STATIC_FILES` and cover their paths in `server.test.js`.
 
 The page checks the feeds every minute while visible and checks again when brought back to the foreground; **this is polling, not a guaranteed real-time emergency alert service**. New readings can only appear after DHM or BIPAD publishes them, so more frequent checks cannot speed up the source itself. A public deployment needs a persistent, monitored backend, feed-health monitoring, official review, coverage validation and an independently tested alert/notification process.
 

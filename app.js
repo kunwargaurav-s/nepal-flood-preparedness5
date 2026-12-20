@@ -86,7 +86,7 @@
     feedUnavailableText: 'Current station readings and official thresholds will appear here when the DHM source is reachable.',
     refreshCopy: 'DHM stations are checked every minute while this page is open.',
     notConnected: 'Not connected',
-    connected: 'DHM data received',
+    connected: 'DHM feed connected',
     stale: 'Data is old',
     checking: 'Checking DHM…',
     feedErrorTitle: 'DHM monitoring data is unavailable',
@@ -173,7 +173,7 @@
     feedUnavailableText: 'DHM स्रोत उपलब्ध भएपछि हालका मापन र आधिकारिक सीमा यहाँ देखिनेछन्।',
     refreshCopy: 'यो पृष्ठ खुला हुँदा DHM केन्द्र हरेक मिनेटमा जाँचिन्छ।',
     notConnected: 'जडान भएको छैन',
-    connected: 'DHM तथ्याङ्क प्राप्त',
+    connected: 'DHM स्रोत जोडिएको',
     stale: 'पुरानो तथ्याङ्क',
     checking: 'DHM जाँच हुँदैछ…',
     feedErrorTitle: 'DHM निगरानी तथ्याङ्क उपलब्ध छैन',
@@ -445,6 +445,7 @@
     impactMapEyebrow: 'NDRRMA ASSESSMENT',
     impactMapTitle: 'Impact map images',
     impactMapNoImages: 'No sourced impact-map images have been added.',
+    impactOpenFullSize: 'Open full-size image',
     impactTimelineEyebrow: 'EVENT HISTORY',
     impactTimelineTitle: 'Timeline of important updates',
     impactNoTimeline: 'No sourced timeline updates have been added.',
@@ -494,6 +495,7 @@
     impactMapEyebrow: 'NDRRMA मूल्याङ्कन',
     impactMapTitle: 'प्रभाव नक्साका तस्बिरहरू',
     impactMapNoImages: 'स्रोतसहितका प्रभाव नक्साका तस्बिरहरू थपिएका छैनन्।',
+    impactOpenFullSize: 'पूरा आकारको तस्बिर खोल्नुहोस्',
     impactTimelineEyebrow: 'घटनाको इतिहास',
     impactTimelineTitle: 'महत्त्वपूर्ण अद्यावधिकको समयरेखा',
     impactNoTimeline: 'स्रोतसहितका समयरेखा अद्यावधिक थपिएका छैनन्।',
@@ -1218,6 +1220,20 @@
     return item;
   }
 
+  function appendImpactHighlights(element, text) {
+    const figurePattern = /\b(?:NPR\s*)?(?:\d[\d,]*\s+of\s+)?\d[\d,]*(?:\.\d+)?\s*(?:billion|km|MW|days|people|children|households|learners|teachers|institutions|school buildings|classrooms|education personnel|public health facilities|health facilities|health workers|Female Community Health Volunteers|hydropower projects|operating hydropower capacity|motorable bridges|suspension bridges|footbridges|affected buildings|deaths|missing|rescued|fully damaged|partially damaged|minor damage|completely destroyed)\b/gi;
+    let cursor = 0;
+    for (const match of text.matchAll(figurePattern)) {
+      element.append(document.createTextNode(text.slice(cursor, match.index)));
+      const highlight = document.createElement('strong');
+      highlight.className = 'impact-key-figure';
+      highlight.textContent = match[0];
+      element.append(highlight);
+      cursor = match.index + match[0].length;
+    }
+    element.append(document.createTextNode(text.slice(cursor)));
+  }
+
   function renderImpactMetadata(record) {
     const metadata = document.createElement('dl');
     metadata.className = 'impact-metadata';
@@ -1520,7 +1536,7 @@
           const item = document.createElement('div');
           item.className = 'impact-report-item';
           const description = document.createElement('p');
-          description.textContent = report.description;
+          appendImpactHighlights(description, report.description);
           item.append(description, renderImpactMetadata(report));
           section.append(item);
         });
@@ -1554,7 +1570,17 @@
       gallery.append(empty);
       return;
     }
-    mediaItems.forEach((media) => gallery.append(renderImpactMedia(media)));
+    mediaItems.forEach((media) => {
+      const figure = renderImpactMedia(media);
+      const fullSizeLink = document.createElement('a');
+      fullSizeLink.className = 'impact-location-fullsize-link';
+      fullSizeLink.href = safeImpactUrl(media.url);
+      fullSizeLink.target = '_blank';
+      fullSizeLink.rel = 'noopener noreferrer';
+      fullSizeLink.textContent = strings[language].impactOpenFullSize;
+      figure.querySelector('figcaption')?.append(fullSizeLink);
+      gallery.append(figure);
+    });
   }
 
   function renderImpactTimeline(caseStudy) {
@@ -2919,8 +2945,7 @@
     const warning = stations.filter((station) => currentRiverStatus(station) === 'warning').length;
     const below = stations.filter((station) => currentRiverStatus(station) === 'below-warning').length;
     const unknown = stations.length - danger - warning - below;
-    const hasCurrent = danger + warning + below > 0;
-    setConnection(hasCurrent ? 'connected' : 'stale', hasCurrent ? 'connected' : 'stale');
+    setConnection('connected', 'connected');
     $('#feed-message').textContent = danger || warning
       ? strings[language].activeThresholds.replace('{count}', danger + warning)
       : districtSelected && !stations.length

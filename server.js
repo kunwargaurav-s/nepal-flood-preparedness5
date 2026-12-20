@@ -11,6 +11,28 @@ const COMMUNITY_REPORTS_FILE = path.join(COMMUNITY_DATA_DIR, 'reports.json');
 const PORT = Number(process.env.PORT) || 8000;
 const MAX_RESPONSE_BYTES = 3 * 1024 * 1024;
 const MAX_COMMUNITY_BODY_BYTES = 5 * 1024 * 1024;
+const PUBLIC_STATIC_FILES = new Set([
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/config.js',
+  '/flood-alerts.js',
+  '/data/disaster-impact-cases.json',
+  '/data/emergency-contacts.json',
+  '/data/hospitals.json',
+  '/data/nepal-districts.geojson',
+  '/media/disaster-impact/rasuwa-flood-aerial.jpeg',
+  '/media/disaster-impact/impact-map-mailung-trishuli-3a.jpg',
+  '/media/disaster-impact/impact-map-syabrubesi.jpg',
+  '/media/disaster-impact/impact-map-timure-1.jpg',
+  '/media/disaster-impact/impact-map-timure-2.jpg',
+  '/media/disaster-impact/impact-map-trishuli-3b-hub.jpg',
+  '/media/disaster-impact/impact-map-trishuli-hydropower-dam.jpg',
+  '/media/disaster-impact/rasuwa-flood-damaged-structure.jpg',
+  '/media/disaster-impact/rasuwa-flood-homes.jpg',
+  '/media/disaster-impact/rasuwa-flood-responders-building.jpg',
+  '/media/disaster-impact/rasuwa-flood-response-team.jpg'
+]);
 const MAX_COMMUNITY_PHOTO_BYTES = 3 * 1024 * 1024;
 const MAX_COMMUNITY_PHOTO_STORAGE_BYTES = 128 * 1024 * 1024;
 const MAX_COMMUNITY_REPORTS = 5000;
@@ -984,6 +1006,11 @@ function serveStatic(request, response, pathname) {
   } catch {
     response.writeHead(400);
     response.end('Invalid path');
+    return;
+  }
+  if (!PUBLIC_STATIC_FILES.has(requestedPath)) {
+    response.writeHead(404);
+    response.end('Not found');
     return;
   }
   const filePath = path.resolve(ROOT, `.${requestedPath}`);
