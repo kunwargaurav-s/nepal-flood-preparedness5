@@ -180,7 +180,14 @@ test('Bhotekoshi case includes sourced Stage 1 timeline and Stage 2 damage repor
   assert.match(caseStudy.damage.hospitals[0].description, /Syafrubesi Health Post/);
   assert.match(caseStudy.damage.communities[4].description, /472\.67 billion/);
   assert.equal(caseStudy.coverMedia, null);
-  assert.deepEqual(caseStudy.gallery, []);
+  assert.equal(caseStudy.gallery.length, 5);
+  assert.ok(caseStudy.gallery.every((media) =>
+    media.kind === 'image' &&
+    media.source === 'The Kathmandu Post' &&
+    media.verificationStatus === 'verified' &&
+    media.location.includes('exact photo location not specified') &&
+    fs.existsSync(path.join(__dirname, media.url))
+  ));
   assert.deepEqual(caseStudy.locations, []);
 });
 

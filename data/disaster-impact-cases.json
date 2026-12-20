@@ -162,7 +162,63 @@
           }
         ]
       },
-      "gallery": [],
+      "gallery": [
+        {
+          "kind": "image",
+          "url": "/media/disaster-impact/rasuwa-flood-aerial.jpeg",
+          "caption": "Aerial view of flood debris and damaged buildings along the river corridor.",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26",
+          "location": "Rasuwa, Nepal — exact photo location not specified",
+          "verificationStatus": "verified"
+        },
+        {
+          "kind": "image",
+          "url": "/media/disaster-impact/rasuwa-flood-damaged-structure.jpg",
+          "caption": "Flood debris surrounds a damaged structure.",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26",
+          "location": "Rasuwa, Nepal — exact photo location not specified",
+          "verificationStatus": "verified"
+        },
+        {
+          "kind": "image",
+          "url": "/media/disaster-impact/rasuwa-flood-responders-building.jpg",
+          "caption": "A damaged building beside the debris-filled river corridor, with responders on site.",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26",
+          "location": "Rasuwa, Nepal — exact photo location not specified",
+          "verificationStatus": "verified"
+        },
+        {
+          "kind": "image",
+          "url": "/media/disaster-impact/rasuwa-flood-homes.jpg",
+          "caption": "Floodwater and debris near homes along the river corridor.",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26",
+          "location": "Rasuwa, Nepal — exact photo location not specified",
+          "verificationStatus": "verified"
+        },
+        {
+          "kind": "image",
+          "url": "/media/disaster-impact/rasuwa-flood-response-team.jpg",
+          "caption": "Responders survey the flood-damaged river corridor.",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26",
+          "location": "Rasuwa, Nepal — exact photo location not specified",
+          "verificationStatus": "verified"
+        }
+      ],
       "locations": [],
       "timeline": [
         {
