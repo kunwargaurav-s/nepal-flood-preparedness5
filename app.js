@@ -1325,6 +1325,42 @@
     caveat.className = 'impact-pathway-caveat';
     caveat.textContent = 'Illustrative river pathway — not a measured flood boundary. Locations along this route did not necessarily experience the same level of flooding.';
 
+    const visual = document.createElement('div');
+    visual.className = 'impact-pathway-visual';
+
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const river = document.createElementNS(svgNamespace, 'svg');
+    river.classList.add('impact-pathway-river');
+    river.setAttribute('viewBox', '0 0 100 500');
+    river.setAttribute('preserveAspectRatio', 'none');
+    river.setAttribute('aria-hidden', 'true');
+    river.setAttribute('focusable', 'false');
+    const riverPath = 'M50 0 C18 25 82 75 50 100 S82 175 50 200 S18 275 50 300 S82 375 50 400 S18 475 50 500';
+    [
+      ['impact-pathway-river-bank', '#c5dfea', '28'],
+      ['impact-pathway-river-water', '#5b9fc8', '19'],
+      ['impact-pathway-river-flow', '#a9d8ec', '2']
+    ].forEach(([className, color, width]) => {
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('class', className);
+      path.setAttribute('d', riverPath);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', color);
+      path.setAttribute('stroke-width', width);
+      path.setAttribute('stroke-linecap', 'round');
+      if (className === 'impact-pathway-river-flow') {
+        path.setAttribute('stroke-dasharray', '1 8');
+      }
+      river.append(path);
+    });
+    [100, 200, 300, 400].forEach((position) => {
+      const arrow = document.createElementNS(svgNamespace, 'path');
+      arrow.setAttribute('class', 'impact-pathway-flow-arrow');
+      arrow.setAttribute('d', `M44 ${position - 4} L50 ${position + 3} L56 ${position - 4}`);
+      river.append(arrow);
+    });
+    visual.append(river);
+
     const pathway = document.createElement('ol');
     pathway.className = 'impact-pathway-list';
     [
@@ -1339,16 +1375,13 @@
       const location = document.createElement('span');
       location.className = 'impact-pathway-location';
       location.textContent = label;
-      step.append(location);
-      if (index < locations.length - 1) {
-        const arrow = document.createElement('span');
-        arrow.className = 'impact-pathway-arrow';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '↓';
-        step.append(arrow);
-      }
+      const marker = document.createElement('span');
+      marker.className = `impact-pathway-marker${index === 0 ? ' is-origin' : ''}${index === locations.length - 1 ? ' is-endpoint' : ''}`;
+      marker.setAttribute('aria-hidden', 'true');
+      step.append(location, marker);
       pathway.append(step);
     });
+    visual.append(pathway);
 
     const sources = document.createElement('p');
     sources.className = 'impact-pathway-sources';
@@ -1363,7 +1396,7 @@
     }
     sources.append(document.createTextNode('WMO/APFM flood travel-path material (publication details unverified)'));
 
-    section.append(heading, caveat, pathway, sources);
+    section.append(heading, caveat, visual, sources);
     return section;
   }
 
