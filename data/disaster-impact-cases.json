@@ -51,12 +51,116 @@
       ],
       "coverMedia": null,
       "damage": {
-        "houses": [],
-        "roads": [],
-        "bridges": [],
-        "schools": [],
-        "hospitals": [],
-        "communities": []
+        "houses": [
+          {
+            "description": "Affected buildings: 7,570 total. District-wise affected buildings: Nuwakot — 3,977; Rasuwa — 1,779; Dhading — 1,451; Gorkha — 263; Chitwan — 100. Associated households: approximately 8,317. Associated affected people: approximately 32,963. These figures describe affected buildings, not buildings confirmed as completely destroyed.",
+            "source": "Government of Nepal, National Planning Commission — December 2026 PDNA; Government of Nepal PDNA figures as of 5 October 2026",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Nuwakot, Rasuwa, Dhading, Gorkha and Chitwan districts",
+            "verificationStatus": "verified"
+          }
+        ],
+        "roads": [
+          {
+            "description": "Initial government assessment (6 September 2026): 55 km of roads damaged.",
+            "source": "Ministry of Foreign Affairs — situation update, 6 September 2026",
+            "sourceUrl": "https://mofa.gov.np/",
+            "publishedAt": "2026-09-06",
+            "incidentAt": "2026-08-26",
+            "location": "Affected flood corridor",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Later September 2026 RDNA assessment: approximately 69 km of roads damaged.",
+            "source": "NDRRMA — September 2026 Rapid Damage and Needs Assessment (RDNA)",
+            "publishedAt": "2026-09-30",
+            "incidentAt": "2026-08-26",
+            "location": "Affected flood corridor",
+            "verificationStatus": "verified"
+          }
+        ],
+        "bridges": [
+          {
+            "description": "Initial government assessment (6 September 2026): 37 motorable bridges affected and 68 suspension bridges affected.",
+            "source": "Ministry of Foreign Affairs — situation update, 6 September 2026",
+            "sourceUrl": "https://mofa.gov.np/",
+            "publishedAt": "2026-09-06",
+            "incidentAt": "2026-08-26",
+            "location": "Affected flood corridor",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Later September 2026 RDNA assessment: 33 motorable bridges washed away; 4 motorable bridges partially damaged; 53 of 64 footbridges damaged.",
+            "source": "NDRRMA — September 2026 Rapid Damage and Needs Assessment (RDNA)",
+            "publishedAt": "2026-09-30",
+            "incidentAt": "2026-08-26",
+            "location": "Affected flood corridor",
+            "verificationStatus": "verified"
+          }
+        ],
+        "schools": [
+          {
+            "description": "December 2026 PDNA: 57 education institutions assessed; 28 reported physical damage, including 15 fully damaged, 11 partially damaged and 2 with minor damage. Damaged buildings: 73 of 149 school buildings. Damaged classrooms: 277 of 414. Directly affected: 5,486 learners and 381 teachers. Displaced: 777 learners and 118 education personnel. Eleven institutions remained closed at assessment.",
+            "source": "Government of Nepal, National Planning Commission — December 2026 PDNA",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Affected districts",
+            "verificationStatus": "verified"
+          }
+        ],
+        "hospitals": [
+          {
+            "description": "December 2026 PDNA: 7 public health facilities damaged; 5 completely destroyed. Four facilities in Rasuwa fully closed for 35 days. Seven health workers and eight Female Community Health Volunteers reported missing. Damaged facilities named in the assessment: Syafrubesi Health Post, Timure Health Post, Rasuwagadhi Health Desk and Mailung Community Health Unit.",
+            "source": "Government of Nepal, National Planning Commission — December 2026 PDNA",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Rasuwa and affected flood corridor",
+            "verificationStatus": "verified"
+          }
+        ],
+        "communities": [
+          {
+            "description": "Human impact as of 5 October 2026: 1,464 confirmed deaths; 5,285 people still missing; 13,795 people rescued; approximately 33,000 people affected; 8,519 children under 18 affected.",
+            "source": "Government of Nepal, National Planning Commission — PDNA, figures as of 5 October 2026",
+            "publishedAt": "2026-10-05",
+            "incidentAt": "2026-08-26",
+            "location": "Affected districts",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Later administrative update — 1 December 2026: the government declared 3,915 people who had remained missing since the disaster legally dead. This is a later administrative classification and is not added to the earlier confirmed-death count.",
+            "source": "Government of Nepal — 1 December 2026 administrative update",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Affected districts",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Agriculture, livestock and fisheries damage and losses: approximately NPR 3.53 billion. Impacts affected crops, livestock, stored food, fisheries, household livelihoods, tourism, trade and employment.",
+            "source": "Government of Nepal, National Planning Commission — December 2026 PDNA",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Affected districts",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Energy and livelihoods: 13 hydropower projects were affected in the initial government assessment. The December 2026 PDNA recorded 431 MW of affected operating hydropower capacity.",
+            "source": "Initial government assessment; Government of Nepal, National Planning Commission — December 2026 PDNA",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Affected hydropower and flood corridor locations",
+            "verificationStatus": "verified"
+          },
+          {
+            "description": "Overall economic impact — December 2026 Government of Nepal PDNA: total estimated damage and losses NPR 472.67 billion; damage NPR 282.90 billion; losses NPR 189.77 billion; recovery and reconstruction needs NPR 706.65 billion.",
+            "source": "Government of Nepal, National Planning Commission — December 2026 PDNA",
+            "publishedAt": "2026-12-01",
+            "incidentAt": "2026-08-26",
+            "location": "Affected districts",
+            "verificationStatus": "verified"
+          }
+        ]
       },
       "gallery": [],
       "locations": [],

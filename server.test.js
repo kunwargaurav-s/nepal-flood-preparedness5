@@ -141,7 +141,7 @@ test('community reporting and disaster impact tracking open in separate dialogs'
   assert.match(app, /impactNoMedia:/);
 });
 
-test('Stage 1 Bhotekoshi case includes sourced timeline and leaves damage and media stages empty', () => {
+test('Bhotekoshi case includes sourced Stage 1 timeline and Stage 2 damage reports', () => {
   const tracker = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/disaster-impact-cases.json'), 'utf8'));
   assert.equal(tracker.cases.length, 1);
   const [caseStudy] = tracker.cases;
@@ -162,7 +162,18 @@ test('Stage 1 Bhotekoshi case includes sourced timeline and leaves damage and me
   assert.equal(caseStudy.references.length, 4);
   assert.equal(caseStudy.references.find((reference) => reference.title.startsWith('The Kathmandu Post')).publishedAt, '2026-08-27');
   assert.ok(caseStudy.references.filter((reference) => !reference.publishedAt).length > 0);
-  assert.deepEqual(Object.values(caseStudy.damage), [[], [], [], [], [], []]);
+  assert.equal(caseStudy.damage.houses.length, 1);
+  assert.equal(caseStudy.damage.roads.length, 2);
+  assert.equal(caseStudy.damage.bridges.length, 2);
+  assert.equal(caseStudy.damage.schools.length, 1);
+  assert.equal(caseStudy.damage.hospitals.length, 1);
+  assert.equal(caseStudy.damage.communities.length, 5);
+  assert.match(caseStudy.damage.communities[0].description, /1,464/);
+  assert.match(caseStudy.damage.communities[1].description, /3,915/);
+  assert.match(caseStudy.damage.houses[0].description, /Nuwakot — 3,977/);
+  assert.match(caseStudy.damage.schools[0].description, /277 of 414/);
+  assert.match(caseStudy.damage.hospitals[0].description, /Syafrubesi Health Post/);
+  assert.match(caseStudy.damage.communities[4].description, /472\.67 billion/);
   assert.equal(caseStudy.coverMedia, null);
   assert.deepEqual(caseStudy.gallery, []);
   assert.deepEqual(caseStudy.locations, []);
